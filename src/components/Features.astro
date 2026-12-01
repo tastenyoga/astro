@@ -12,18 +12,24 @@ const featuresData = [
 
  <section class="features">
   <div class="container">
-    {featuresData.map((feature) => (
-      <Card title={feature.title} body={feature.body} />
+    {featuresData.map(feature => (
+      <Card dark={false} title={feature.title} body={feature.body} />
     ))}
   </div>
 </section>
 
 <style>
-    features .container {
+    .features .container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-gap: 20px;
     padding: 0 20px;
     margin: 30px auto;
     }
+
+    @media (max-width: 500px) {
+  .features .container {
+    grid-template-columns: 1fr;
+  }
+}
 </style>
