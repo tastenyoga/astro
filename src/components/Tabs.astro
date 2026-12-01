@@ -1,24 +1,24 @@
 ---
-const activeColor = ''
+export interface Props {
+  activeTextColor?: string;
+  headings: string[ ];
+  content: string [ ];
+}
 
+const { headings, content, activeTextColor = '#A741FF' } = Astro.props as Props;
 ---
 
 <div class="tabs">
   <ul class="tabs-header">
-    <li class="default-tab">NPM</li>
-    <li>PNPM</li>
-    <li>YARN</li>
+    {headings.map(heading => (
+      <li> {heading}</li>
+    ))}
   </ul>
+
   <ul class="tabs-content">
-    <li class="tab">
-      <code>$ npm create astro@latest</code>
-    </li>
-    <li class="tab">
-      <code>$ pnpm create astro@latest</code>
-    </li>
-    <li class="tab">
-      <code>$ yarn create astro</code>
-    </li>
+    {content.map(content => (
+    <li class="tab">{content}</li>
+    ))}
   </ul>
 </div>
 
@@ -48,7 +48,7 @@ const activeColor = ''
   }
 </style>
 
-<script>
+<script define:vars={{activeTextColor}}>
 // @ts-nocheck
 
 function createTabs(element) {
@@ -66,7 +66,7 @@ function setTab(index) {
       tab_contents[current_tab_index].style.display = 'none';
     }
     tab_headers[index].style.fontWeight = 800;
-    tab_headers[index].style.color = '#A741FF';
+    tab_headers[index].style.color = activeTextColor;
     tab_contents[index].style.display = 'flex';
     current_tab_index = index;
   }
