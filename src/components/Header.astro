@@ -19,34 +19,40 @@ import logo from '../images/logo.svg';
       </div>
     </header>
 
-    <style>
-        .header {
-  height: 70px;
-  background: var(--color-primary);
-}
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 70px;
+    /* Makes --color-primary 75% opaque so content blurs underneath */
+    background: color-mix(in srgb, var(--color-primary) 75%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
 
-.header .container {
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 20px;
-}
+  .header .container {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+  }
 
-.header img {
-  height: 35px;
-  vertical-align: middle;
-}
+  .header img {
+    height: 35px;
+    vertical-align: middle;
+  }
 
-.header nav ul {
-  display: flex;
-}
+  .header nav ul {
+    display: flex;
+  }
 
-.header nav ul li {
-  padding: 0 10px;
-}
+  .header nav ul li {
+    padding: 0 10px;
+  }
 
-.header nav ul li a {
-  color: #fff;
-}
-    </style>
+  .header nav ul li a {
+    color: #fff;
+</style>

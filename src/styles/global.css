@@ -66,11 +66,11 @@ h3 {
 
 .page-content h2,
 .page-content h3 {
-  margin: 20px 0;
+  margin: 20px;
 }
 
 .page-content h2 {
-  font-size: 40px;
+  font-size: 1.25rem;
 }
 
 .page-content h3 {
