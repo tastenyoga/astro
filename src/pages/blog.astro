@@ -4,6 +4,7 @@ import Showcase from '../components/Showcase.astro';
 import Card from '../components/Card.astro';
 
 const posts = Object.values(import.meta.glob<any>('../posts/*.md', { eager: true }));
+posts.sort((a, b) => new Date(b.frontmatter.date).valueOf() - new Date(a.frontmatter.date).valueOf());
 ---
 
 <Layout title="Astro Blog">
@@ -14,7 +15,7 @@ const posts = Object.values(import.meta.glob<any>('../posts/*.md', { eager: true
         <Card>
           <h3>{post.frontmatter.title}</h3>
           <div>
-          Written by <strong>{post.frontmatter.author} </strong> on {new Date(post.frontmatter.date).toLocaleDateString()}
+          Written by <strong>{post.frontmatter.author} </strong> on {new Date(post.frontmatter.date).toLocaleDateString('de-CH')}
         </div>
           <p>{post.frontmatter.excerpt}</p>  
           <a class="btn" href={`/${post.frontmatter.slug}`}>Read More</a>
