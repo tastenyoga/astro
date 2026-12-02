@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/BaseLayout.astro';
+import Showcase from '../components/Showcase.astro';
+import Card from '../components/Card.astro';
+
+const posts = Object.values(import.meta.glob<any>('../posts/*.md', { eager: true }));
+---
+
+<Layout title="Astro Blog">
+  <Showcase heading="Astro Blog" text="A simple blog built with Astro" showExtra={false}/>
+  <section class="page-content">
+    <div class="container">
+      {posts.map(post => (
+        <Card>
+          <h3>{post.frontmatter.title}</h3>
+          <div>
+          Written by <strong>{post.frontmatter.author} </strong> on {new Date(post.frontmatter.date).toLocaleDateString()}
+        </div>
+          <p>{post.frontmatter.excerpt}</p>  
+          <a class="btn" href={`/${post.frontmatter.slug}`}>Read More</a>
+        </Card>
+      ))}
+    </div>
+  </section>
+</Layout>
